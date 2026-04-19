@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Women-only Providers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/women_providers.css') }}">
+ </head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="category-nav">
+  <a href="/">All</a>
+  <a href="/food">Food</a>
+  <a href="/products">Products</a>
+  <a href="/services">Services</a>
+  <a href="/groceries">Groceries</a>
+  <a href="/group-shopping">Group Shopping</a>
+  <a href="/women-providers" class="active">Women-only Providers</a>
+</nav>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h2>👩‍🔧 Women-only Service Providers</h2>
+    <p>Verified and trusted women professionals</p>
+  </div>
+
+  <!-- CATEGORY CHIPS -->
+  <div class="chips">
+    <span class="chip" onclick="filterCategory('Electrician')">Electrician</span>
+    <span class="chip" onclick="filterCategory('Plumber')">Plumber</span>
+    <span class="chip" onclick="filterCategory('Beautician')">Beautician</span>
+    <span class="chip" onclick="filterCategory('Tailoring')">Tailoring</span>
+    <span class="chip" onclick="filterCategory('Cleaning')">Cleaning</span>
+    <span class="chip" onclick="filterCategory('Cooking')">Cooking</span>
+    <span class="chip" onclick="filterCategory('Babysitting')">Babysitting</span>
+  </div>
+
+  <!-- PROVIDERS LIST -->
+  <div class="provider-list">
+
+    {% if providers %}
+      {% for p in providers %}
+        <div class="provider-card">
+
+          <!-- LEFT -->
+          <div class="provider-left">
+          <img 
+ src="{{ url_for('static', filename='images/women-services/' + p.image) }}" 
+  class="provider-img"
+  onerror="this.src='/static/images/default.jpg'"
+  alt="Provider image"
+>>
+
+            <div class="provider-info">
+              <h3>{{ p.name }}</h3>
+              <p>📍 {{ p.city }}</p>
+              <p>{{ p.category }}</p>
+              <p>⭐ {{ p.rating }} ({{ p.reviews }} reviews)</p>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="provider-right">
+            <p><b>₹{{ p.price }}/hr</b></p>
+
+            <a href="/book/{{ p.id }}">
+              <button class="book-btn">Book Service</button>
+            </a>
+          </div>
+
+        </div>
+      {% endfor %}
+
+    {% else %}
+      <div class="empty-state">
+        <img src="https://via.placeholder.com/200">
+        <h3>No providers listed yet</h3>
+        <p>Women-only service providers will appear here.</p>
+      </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+<!-- CATEGORY FILTER SCRIPT -->
+<script>
+function filterCategory(category) {
+  window.location.href = "/women-providers?category=" + category;
+}
+</script>
+
+</body>
+</html>

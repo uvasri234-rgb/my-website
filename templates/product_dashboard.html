@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Group Dashboard</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/product_dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>{{ group.name }}</h2>
+        <div class="badge">{{ group.code }}</div>
+        <div class="badge">{{ group.members|length }} Members</div>
+    </div>
+
+    <!-- ADD ITEM -->
+    <div class="add-item">
+        <input type="text" placeholder="Add an item...">
+        <a href="/add-item">
+            <button>Add Item</button>
+        </a>
+    </div>
+
+    <!-- EXPENSE LIST -->
+    <div class="card">
+        <h3>Expense Summary</h3>
+{% for e in expenses %}
+<div class="expense">
+    <div>
+        <strong>{{ e.item_name }} - ₹{{ e.amount }}</strong><br>
+        <small>Added by User {{ e.user_id }}</small>
+    </div>
+    <span class="tag">Equal Split</span>
+</div>
+{% endfor %}
+    </div>
+
+    <!-- TOTAL -->
+    <div class="card total">
+        <p><strong>Total Amount:</strong> ₹180</p>
+        <p><strong>Your Share:</strong> ₹45</p>
+        <p><strong>Paid:</strong> ₹0</p>
+        <p class="pending">Pending ₹45</p>
+    </div>
+
+    <!-- MEMBERS -->
+<div class="card">
+    <h3>Members</h3>
+
+    {% for m in members %}
+    <div class="member">
+        <span>{{ m.member_name }}</span>
+        <span>₹45 Pending</span>
+    </div>
+    {% endfor %}
+
+</div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+        <button>Add Expense</button>
+        <button>Settle Up</button>
+        <button>History</button>
+    </div>
+
+</div>
+
+</body>
+</html>

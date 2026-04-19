@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="profile-header">
+  <h2>👤 My Profile</h2>
+</header>
+
+<!-- ================= PROFILE CONTAINER ================= -->
+<div class="profile-container">
+
+  <!-- USER CARD -->
+  <div class="profile-card user-card">
+    <div class="avatar">👩</div>
+    <div class="user-info">
+      <h3>{{ session.username if session.username else "Guest User" }}</h3>
+      <p>Welcome back to Women Platform</p>
+    </div>
+  </div>
+
+  <!-- OPTIONS -->
+  <div class="profile-card option-card" onclick="location.href='/orders'">
+    <span>📦 My Orders</span>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="profile-card option-card">
+    <span>🏠 Address Book</span>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="profile-card option-card">
+    <span>💳 Payments & Refunds</span>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="profile-card option-card">
+    <span>🔔 Notifications</span>
+    <span class="arrow">›</span>
+  </div>
+
+  <!-- LOGOUT -->
+  <div class="profile-card logout-card" onclick="location.href='/logout'">
+    🚪 Logout
+  </div>
+
+</div>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom-nav">
+  <a href="/">🏠 Home</a>
+  <a href="/orders">📦 Orders</a>
+  <a href="/wishlist">❤️ Wishlist</a>
+  <a href="/profile" class="active">👤 Profile</a>
+</nav>
+
+</body>
+</html>

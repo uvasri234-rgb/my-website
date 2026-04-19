@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+
+  <!-- Global + Checkout CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="checkout-header">
+  <h2>Checkout</h2>
+  <p>Confirm your order details</p>
+</header>
+
+<div class="checkout-container">
+
+  <!-- ================= ADDRESS ================= -->
+  <div class="checkout-card">
+    <h3>Delivery Address</h3>
+
+    <input type="text" placeholder="Full Name">
+    <input type="text" placeholder="Mobile Number">
+    <input type="text" placeholder="House / Flat No">
+    <input type="text" placeholder="Area / Street">
+    <input type="text" placeholder="City">
+    <input type="text" placeholder="Pincode">
+  </div>
+
+  <!-- ================= PAYMENT ================= -->
+  <div class="checkout-card">
+    <h3>Payment Method</h3>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" checked>
+      Cash on Delivery
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment">
+      UPI / Google Pay / PhonePe
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment">
+      Debit / Credit Card
+    </label>
+  </div>
+
+  <!-- ================= SUMMARY ================= -->
+  <div class="checkout-summary">
+    <div class="summary-row">
+      <span>Total Amount</span>
+      <strong>₹{{ total }}</strong>
+    </div>
+
+    <button class="place-order-btn">
+      Place Order
+    </button>
+  </div>
+
+</div>
+
+</body>
+</html>

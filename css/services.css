@@ -1,0 +1,134 @@
+/* ================= SERVICES PAGE ================= */
+
+.header {
+  text-align: center;
+  padding: 22px 16px;
+  background: linear-gradient(135deg, var(--coffee-deep), var(--coffee-dark));
+  color: var(--cream);
+}
+
+/* GRID */
+.services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+}
+
+/* CARD */
+.service-card {
+  background: #fffdf6;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 10px 24px rgba(74,44,43,0.15);
+}
+
+/* LEFT */
+.provider-info {
+  display: flex;
+  gap: 14px;
+}
+
+.provider-info img {
+  width: 90px;
+  height: 90px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.provider-meta h3 {
+  margin: 0;
+  color: var(--coffee-deep);
+}
+
+.service-type {
+  font-size: 13px;
+  color: #7a6a55;
+}
+
+/* 📍 LOCATION CHIP */
+.location-chip {
+  display: inline-block;
+  font-size: 12px;
+  background: #f2e6d6;
+  color: var(--coffee-dark);
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin: 6px 0;
+}
+
+/* ⭐ STARS */
+.stars {
+  font-size: 14px;
+  color: #f2b01e;
+}
+
+.review-count {
+  font-size: 12px;
+  color: #7a6a55;
+}
+
+/* RIGHT */
+.service-action {
+  text-align: right;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--coffee-dark);
+  margin-bottom: 8px;
+}
+
+.book-btn {
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, var(--coffee-deep), var(--coffee-dark));
+  color: var(--cream);
+  cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 360px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.confirm-btn {
+  background: var(--coffee-deep);
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.close-btn {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: #a44;
+  width: 100%;
+}

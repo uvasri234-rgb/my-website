@@ -1,0 +1,132 @@
+/* ================= CART PAGE ================= */
+
+.header {
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--coffee-deep),
+    var(--coffee-dark)
+  );
+  color: var(--cream);
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ================= CART LIST ================= */
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ================= CART CARD ================= */
+
+.cart-card {
+  background: var(--brown-light);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  box-shadow: 0 8px 20px rgba(90, 60, 40, 0.25);
+}
+
+/* Image */
+.cart-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* Details */
+.cart-details h3 {
+  margin: 0 0 6px;
+  color: var(--coffee-deep);
+}
+
+.price-line {
+  font-size: 14px;
+  color: #7a6a55;
+}
+
+.item-total {
+  display: block;
+  margin-top: 4px;
+  color: var(--coffee-dark);
+}
+
+/* ================= CART ACTIONS ================= */
+
+.cart-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cart-actions button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--coffee-dark);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cart-actions .remove-btn {
+  background: #9b4a3a;
+  color: white;
+}
+
+/* ================= CART SUMMARY ================= */
+
+.cart-summary {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  color: var(--coffee-deep);
+}
+
+/* ================= CHECKOUT BUTTON ================= */
+
+.checkout-btn-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.checkout-btn-wrapper .btn {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--coffee-deep),
+    var(--coffee-dark)
+  );
+  color: var(--cream);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* ================= EMPTY CART ================= */
+
+.empty-cart {
+  text-align: center;
+  margin-top: 40px;
+}

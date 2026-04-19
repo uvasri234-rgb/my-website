@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #FFFDD0, #F5F5DC);
+}
+
+.checkout-container {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #4A2C2B;
+}
+
+/* FOOD BOX */
+.food-box {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.food-box img {
+  width: 100px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* SECTION */
+.section {
+  margin: 15px 0;
+}
+
+.section h4 {
+  margin-bottom: 8px;
+  color: #6F4E37;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* RADIO */
+label {
+  display: block;
+  margin: 5px 0;
+}
+
+/* BUTTON */
+.confirm-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #4A2C2B, #6F4E37);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.confirm-btn:hover {
+  opacity: 0.9;
+}
+
+.popup {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 14px;
+  display: none;
+  z-index: 9999;
+}

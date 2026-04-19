@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food</title>
+
+  <!-- Global + Food CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/food.css') }}">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="page-header">
+  <h2>Food</h2>
+  <p>Fresh meals & snacks</p>
+</header>
+
+<!-- ================= FOOD LIST ================= -->
+<div class="food-container">
+
+  {% if food_items %}
+    {% for food in food_items %}
+
+      <!-- FOOD CARD AS LINK -->
+      <a href="{{ url_for('food_details', food_id=food.id) }}"
+         class="food-link">
+
+        <div class="food-card">
+
+          <img
+            src="{{ url_for('static', filename=food.image) }}"
+            alt="{{ food.name }}"
+            onerror="this.src='https://via.placeholder.com/200x140?text=Food'"
+          >
+
+          <div class="food-info">
+            <h3>{{ food.name }}</h3>
+            <p class="price">₹{{ food.price }}</p>
+          </div>
+
+        </div>
+      </a>
+
+    {% endfor %}
+  {% else %}
+    <p class="empty-msg">No food items available</p>
+  {% endif %}
+
+</div>
+
+</body>
+</html>

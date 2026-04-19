@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Women Platform</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+</head>
+<body>
+
+<header class="header">
+  <h2>🔧 All Service Providers</h2>
+</header>
+
+<div class="container">
+  <div class="services-grid">
+
+    {% for service in services %}
+    <div class="service-card">
+
+      <!-- LEFT -->
+      <div class="provider-info">
+        <img
+          src="{{ url_for('static', filename=service.image) }}"
+          onerror="this.src='https://via.placeholder.com/120x120?text=No+Image'"
+        >
+
+        <div class="provider-meta">
+          <h3>{{ service.name }}</h3>
+
+          <!-- 📍 LOCATION -->
+          <span class="location-chip">
+            📍 {{ service.location or 'Nearby' }}
+          </span>
+
+          <p class="service-type">
+            {{ service.service_type }}
+          </p>
+
+          <!-- ⭐ STAR RATING -->
+          <div class="stars">
+            {% set rating = service.rating or 0 %}
+            {% for i in range(1, 6) %}
+              {% if i <= rating %}
+                ★
+              {% else %}
+                ☆
+              {% endif %}
+            {% endfor %}
+            <span class="review-count">
+              ({{ service.reviews or 0 }} reviews)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="service-action">
+        <div class="price">
+          ₹{{ service.rate if service.rate else '---' }}/hr
+        </div>
+
+        <!-- ✅ BOOK SERVICE → COMMON CART -->
+        <a href="{{ url_for('book_service', service_id=service.id) }}" class="book-btn">
+          Book Service
+        </a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="/">🏠 Home</a>
+  <a href="/categories">🛍️ Categories</a>
+  <a href="/cart">🛒 Cart</a>
+  <a href="/profile">👤 Profile</a>
+</nav>
+
+<!-- ================= SCRIPT (CORRECT PLACE) ================= -->
+<script>
+function addServiceToWishlist(serviceId) {
+  alert("Clicked service ID: " + serviceId);
+}
+</script>
+
+</body>
+</html>

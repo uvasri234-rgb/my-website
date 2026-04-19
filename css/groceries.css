@@ -1,0 +1,221 @@
+/* ================= GROCERIES PAGE ================= */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fffdf6;
+}
+
+/* ===== NAV BAR ===== */
+.category-nav {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #f3e6d3;
+  overflow-x: auto;
+}
+
+.category-nav a {
+  padding: 8px 16px;
+  background: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #5a3d2b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category-nav a.active {
+  background: #6f4e37;
+  color: #fff;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page {
+  padding: 20px;
+}
+
+/* HEADER */
+.page-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.page-header h2 {
+  color: #5a3d2b;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: #7a6a5a;
+  font-size: 14px;
+}
+
+/* ===== CATEGORY CHIPS ===== */
+.chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+.chip {
+  padding: 8px 16px;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6f4e37;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  white-space: nowrap;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  margin-top: 50px;
+  color: #777;
+}
+
+.empty-state img {
+  width: 160px;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  margin-bottom: 6px;
+  color: #5a3d2b;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* ===== FUTURE GRID (READY FOR USE) ===== */
+.grocery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.grocery-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.grocery-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.grocery-card h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #5a3d2b;
+}
+
+.grocery-card p {
+  font-size: 13px;
+  color: #7a6a5a;
+}
+
+.grocery-card .price {
+  font-weight: 600;
+  color: #6f4e37;
+  margin: 6px 0;
+}
+
+.grocery-card button {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 20px;
+  background: #6f4e37;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .grocery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+/* ===== GRID ===== */
+.grocery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+/* ===== CARD ===== */
+.grocery-card {
+  position: relative;
+  background: #f5e8d8;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease;
+}
+
+.grocery-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== IMAGE ===== */
+.grocery-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ===== WISHLIST ICON ===== */
+.wishlist {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ===== INFO ===== */
+.grocery-info {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.grocery-info h3 {
+  font-size: 16px;
+  color: #5a2d0c;
+  margin: 5px 0;
+}
+
+.price {
+  font-weight: bold;
+  color: #2d6a4f;
+}
+
+/* ===== BUTTON ===== */
+.add-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  background: #7a4b2a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #5a2d0c;
+}

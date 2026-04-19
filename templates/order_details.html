@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Details</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/order_details.css') }}">
+</head>
+<body>
+
+<header class="details-header">
+  <h2>Order #{{ order.id }}</h2>
+  <p>Status: {{ order.status }}</p>
+</header>
+
+<div class="details-container">
+
+  <!-- ITEMS -->
+  <div class="card">
+    <h3>Items</h3>
+
+    {% for item in items %}
+      <div class="item-row">
+        <span>{{ item.name }} × {{ item.quantity }}</span>
+        <span>₹{{ item.price * item.quantity }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- TRACK ORDER -->
+  <div class="card">
+    <h3>Track Order</h3>
+    <div class="tracker">
+      <div class="step active">Ordered</div>
+      <div class="step active">Packed</div>
+      <div class="step">Shipped</div>
+      <div class="step">Delivered</div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="card">
+    <button class="cancel-btn">Cancel Order</button>
+  </div>
+
+  <!-- RATING -->
+  <div class="card">
+    <h3>Rate this order</h3>
+    <div class="stars">
+      ★ ★ ★ ★ ★
+    </div>
+    <textarea placeholder="Write a review..."></textarea>
+    <button class="submit-btn">Submit</button>
+  </div>
+
+</div>
+
+</body>
+</html>

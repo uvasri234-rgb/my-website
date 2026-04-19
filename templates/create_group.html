@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Group</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/create_group.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+  <!-- TITLE -->
+  <div class="header">
+    <h1>👥 Create New Shopping Group</h1>
+    <p>Start shopping together and split expenses easily.</p>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- FORM START -->
+    <form action="/create-group" method="POST">
+
+      <!-- GROUP DETAILS -->
+      <div class="section">
+        <h3>👥 Group Details</h3>
+
+        <label>Group Name <span class="required">Required</span></label>
+        <input type="text" name="group_name" placeholder="Enter Group Name..." required>
+
+        <label>Group Icon (Optional)</label>
+
+        <!-- FIXED ICON SECTION -->
+        <div class="icons">
+          <div class="icon" onclick="selectIcon(this)">📤<p>Upload</p></div>
+          <div class="icon active" onclick="selectIcon(this)">🏠<p>Home</p></div>
+          <div class="icon" onclick="selectIcon(this)">🎁<p>Gift</p></div>
+          <div class="icon" onclick="selectIcon(this)">🍔<p>Burger</p></div>
+          <div class="icon" onclick="selectIcon(this)">👜<p>Shop</p></div>
+        </div>
+      </div>
+
+      <!-- CHOOSE TYPE -->
+      <div class="section">
+        <h3>📂 Choose Type</h3>
+
+        <div class="type-options">
+          <label class="type-card">
+            <input type="radio" name="group_type" value="product" checked>
+            <span>🛒 Product Shopping</span>
+          </label>
+
+          <label class="type-card">
+            <input type="radio" name="group_type" value="service">
+            <span>🛠 Service Booking</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- INVITE -->
+      <div class="section">
+        <h3>👥 Invite Members</h3>
+
+        <div class="member-input">
+          <input type="text" id="memberName" placeholder="Enter member name" onkeypress="handleEnter(event)">
+          <button type="button" onclick="addMember()">Add</button>
+          <p id="memberLimitMsg" class="error-msg"></p>
+        </div>
+
+        <!-- MEMBERS LIST -->
+        <div id="membersList" class="members-list"></div>
+
+        <!-- QUICK OPTIONS -->
+        <div class="invite-options">
+          <button type="button" onclick="toggleSelect(this)">🛒 Grocery</button>
+          <button type="button" onclick="toggleSelect(this)">🏠 Hostel</button>
+          <button type="button" onclick="toggleSelect(this)">👥 Friends</button>
+          <button type="button" onclick="toggleSelect(this)">🏢 Office</button>
+        </div>
+      </div>
+
+      <!-- SPLIT -->
+      <div class="section">
+        <h3>💳 Split Method</h3>
+
+        <div class="split-options">
+          <label><input type="radio" name="split" checked> Equal Split</label>
+          <label><input type="radio" name="split"> Custom Split</label>
+          <label><input type="radio" name="split"> Item-wise Split</label>
+        </div>
+
+        <div class="code-box">
+        <input type="text" id="groupCode" value="AUTO5678" readonly>
+        <button type="button" onclick="copyCode()">Copy</button>
+        </div>
+      </div>
+
+      <!-- IMPORTANT: HIDDEN INPUT INSIDE FORM -->
+      <input type="hidden" id="membersData" name="members">
+
+      <!-- BUTTON -->
+      <button type="submit" class="main-btn">Create & Continue</button>
+
+    </form>
+    <!-- FORM END -->
+
+  </div>
+
+</div>
+
+<script>
+let members = [];
+let MAX_MEMBERS = 10;
+
+// ADD MEMBER
+function addMember() {
+  console.log("Add clicked");
+
+  let input = document.getElementById("memberName");
+  let name = input.value.trim();
+  let msg = document.getElementById("memberLimitMsg");
+
+  if (name === "") return;
+
+  // ❗ Prevent duplicates
+  if (members.includes(name)) {
+    msg.innerText = "⚠️ Member already added!";
+    return;
+  }
+
+  // ❗ Limit check
+  if (members.length >= MAX_MEMBERS) {
+    msg.innerText = "⚠️ Maximum 10 members allowed!";
+    return;
+  }
+
+  msg.innerText = "";
+
+  members.push(name);
+  renderMembers();
+
+  input.value = "";
+  input.focus();
+}
+
+// RENDER MEMBERS
+function renderMembers() {
+  let list = document.getElementById("membersList");
+  list.innerHTML = "";
+
+  members.forEach((name, index) => {
+    let member = document.createElement("div");
+    member.className = "member-box";
+
+    member.innerHTML = `
+      <span>${name}</span>
+      <span class="remove-btn" onclick="removeMember(${index})">❌</span>
+    `;
+
+    list.appendChild(member);
+  });
+
+  updateHiddenInput();
+}
+
+// UPDATE HIDDEN INPUT (IMPORTANT)
+function updateHiddenInput() {
+  document.getElementById("membersData").value = members.join(",");
+}
+
+// REMOVE MEMBER
+function removeMember(index) {
+  members.splice(index, 1);
+  renderMembers();
+}
+
+// ENTER KEY ADD
+function handleEnter(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    addMember();
+  }
+}
+
+// COPY FUNCTION
+function copyCode() {
+  let input = document.getElementById("groupCode");
+
+  navigator.clipboard.writeText(input.value);
+
+  alert("Copied: " + input.value);
+}
+
+// TOGGLE SELECT BUTTONS
+function toggleSelect(el) {
+  let parent = el.parentElement;
+  let buttons = parent.querySelectorAll("button");
+
+  buttons.forEach(btn => btn.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// SELECT ICON
+function selectIcon(el) {
+  let parent = el.parentElement;
+  let icons = parent.querySelectorAll(".icon");
+
+  icons.forEach(icon => icon.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// 🔥 ENSURE DATA SENT BEFORE SUBMIT
+document.querySelector("form").addEventListener("submit", function () {
+  updateHiddenInput();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom,  #F5F5DC ,#FFFDD0);
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    background: #7a4b2a;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+/* ADD ITEM */
+.add-item {
+    display: flex;
+    margin-top: 15px;
+}
+
+.add-item input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.add-item button {
+    margin-left: 10px;
+    padding: 10px;
+    background: #7a4b2a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+/* EXPENSE */
+.expense {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.tag {
+    background: #ddd;
+    padding: 5px 8px;
+    border-radius: 6px;
+}
+
+/* TOTAL */
+.total {
+    text-align: center;
+}
+
+.pending {
+    color: red;
+}
+
+/* MEMBERS */
+.member {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+/* BUTTONS */
+.actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.actions button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    background: #7a4b2a;
+    color: white;
+    border-radius: 8px;
+}

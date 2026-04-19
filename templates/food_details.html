@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{ food.name }} - Food Details</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/food_details.css') }}">
+</head>
+
+<body>
+
+<div class="details-page">
+
+  <!-- IMAGE -->
+  <div class="image-section">
+    <img src="{{ url_for('static', filename=food.image) }}"
+         alt="{{ food.name }}"
+         onerror="this.src='https://via.placeholder.com/400x300?text=Food'">
+  </div>
+
+  <!-- INFO -->
+  <div class="info-section">
+
+    <h2 class="food-name">{{ food.name }}</h2>
+
+    <div class="price">₹{{ food.price }}</div>
+
+    <p class="description">
+      {{ food.description if food.description else
+         "Freshly prepared food made with quality ingredients." }}
+    </p>
+
+
+    <!--  QUANTITY -->
+    <div class="quantity-box">
+      <button onclick="decrease()">-</button>
+      <span id="qty">1</span>
+      <button onclick="increase()">+</button>
+    </div>
+
+    <!--  ACTIONS -->
+    <div class="actions">
+      <button class="order-btn" onclick="orderNow('{{ food.id }}')">
+         Order Now
+      </button>
+
+      <button class="back-btn" onclick="window.history.back()">
+        ⬅ Back
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let qty = 1;
+
+function increase() {
+  qty++;
+  document.getElementById("qty").innerText = qty;
+}
+
+function decrease() {
+  if (qty > 1) qty--;
+  document.getElementById("qty").innerText = qty;
+}
+
+function orderNow(foodId) {
+  // 👉 redirect to checkout page only
+  window.location.href = "/food_checkout/" + foodId + "?qty=" + qty;
+}
+</script>
+
+</body>
+</html>

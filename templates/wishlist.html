@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Wishlist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Common styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/wishlist.css') }}">
+</head>
+
+<body>
+
+<!-- ===== THIRD NAV BAR ===== -->
+<div class="category-row">
+  <a href="{{ url_for('home') }}">All</a>
+  <a href="{{ url_for('food') }}">Food</a>
+  <a href="{{ url_for('products') }}">Products</a>
+  <a href="{{ url_for('services') }}">Services</a>
+  <a href="{{ url_for('groceries') }}">Groceries</a>
+  <a href="{{ url_for('group_shopping') }}">Group Shopping</a>
+  <a href="{{ url_for('women_providers') }}">Women-only Providers</a>
+</div>
+
+<div class="page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h2>❤️ My Wishlist</h2>
+    <p>Your saved products & services</p>
+  </div>
+
+  {% if wishlist_items %}
+
+  <div class="wishlist-grid">
+    {% for item in wishlist_items %}
+    <div class="wishlist-card">
+
+      <!-- IMAGE -->
+      <img
+        src="{% if item.product_image %}
+                {{ url_for('static', filename=item.product_image) }}
+             {% else %}
+                {{ url_for('static', filename=item.service_image) }}
+             {% endif %}"
+        onerror="this.src='https://via.placeholder.com/150'"
+      >
+
+      <!-- DETAILS -->
+      <div class="details">
+
+        {% if item.product_name %}
+          <h4>{{ item.product_name }}</h4>
+          <p class="type">Product</p>
+          <div class="price">₹{{ item.product_price }}</div>
+        {% endif %}
+
+        {% if item.service_name %}
+          <h4>{{ item.service_name }}</h4>
+          <p class="type">Service</p>
+          <div class="price">₹{{ item.service_price }}/hr</div>
+        {% endif %}
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <button class="primary-btn">Add to Cart</button>
+        <button class="remove-btn">Remove</button>
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state">
+    <img src="https://via.placeholder.com/200" alt="Empty Wishlist">
+    <h3>Your wishlist is empty</h3>
+    <p>Tap ❤️ on products or services to save them here.</p>
+  </div>
+
+  {% endif %}
+
+</div>
+
+</body>
+</html>

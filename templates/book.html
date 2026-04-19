@@ -1,0 +1,9 @@
+<div class="products-grid">
+  {% for book in books %}
+    <a href="/product/{{ book.id }}" class="product-card">
+      <img src="{{ url_for('static', filename=book.image) }}">
+      <h4>{{ book.name }}</h4>
+      <p>₹{{ book.price }}</p>
+    </a>
+  {% endfor %}
+</div>

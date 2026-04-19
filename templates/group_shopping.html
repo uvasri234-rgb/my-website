@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Group Shopping</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/group_shopping.css') }}">
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="group-header">
+<div class="header-content">
+<h2>👥 Group Shopping</h2>
+<p>Shop together • Split bills • Save more</p>
+</div>
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="group-wrapper">
+
+<!-- LEFT INFO -->
+<div class="group-info">
+
+<h3>Why Group Shopping?</h3>
+
+<ul>
+<li>✔ Share expenses easily</li>
+<li>✔ Buy in bulk & save more</li>
+<li>✔ Track group orders</li>
+<li>✔ Invite friends instantly</li>
+</ul>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="group-actions">
+
+<!-- CREATE GROUP -->
+
+<div class="group-card">
+
+<h3>Create a Group</h3>
+
+<input id="groupName" type="text" placeholder="Enter Group Name">
+
+<div class="invite-box">
+<input id="inviteCode" type="text" value="AUTO1234" readonly>
+<button onclick="copyCode()" class="copy-btn">Copy</button>
+</div>
+
+<button onclick="createGroup()" class="primary-btn">
+Create Group
+</button>
+
+</div>
+
+
+<!-- JOIN GROUP -->
+
+<div class="group-card">
+
+<h3>Join a Group</h3>
+
+<input id="joinCode" type="text" placeholder="Enter Invite Code">
+
+<button onclick="joinGroup()" class="secondary-btn">
+Join Group
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= DEMO ADD TO GROUP (SAFE) ================= -->
+
+<!-- ✅ This is just for testing, won't break your flow -->
+<div style="text-align:center; margin:20px;">
+<button onclick="addToGroup(1)">
+Test Add Item (Demo)
+</button>
+</div>
+
+
+<!-- ================= FOOTER NAV ================= -->
+
+<nav class="bottom-nav">
+
+<a href="/">🏠 Home</a>
+<a href="/cart">🛒 Cart</a>
+<a href="/group-shopping" class="active">👥 Groups</a>
+<a href="/profile">👤 Profile</a>
+
+</nav>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function generateCode(){
+let code="AUTO"+Math.floor(1000+Math.random()*9000)
+document.getElementById("inviteCode").value=code
+}
+
+generateCode()
+
+function copyCode(){
+
+let copyText=document.getElementById("inviteCode")
+
+navigator.clipboard.writeText(copyText.value)
+
+alert("Invite Code Copied!")
+
+}
+
+function createGroup(){
+
+let group=document.getElementById("groupName").value
+
+if(group===""){
+alert("Enter Group Name")
+return
+}
+
+window.location.href="/create-group"
+
+}
+
+function joinGroup(){
+
+let code=document.getElementById("joinCode").value
+
+if(code===""){
+alert("Enter Invite Code")
+return
+}
+
+window.location.href="/join-group"
+
+}
+
+
+/* ================= NEW FUNCTION (SAFE ADDITION) ================= */
+
+function addToGroup(productId){
+
+fetch('/add-group-item', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        product_id: productId
+    })
+})
+.then(res => res.json())
+.then(data => {
+    alert("Added to group ✅")
+})
+.catch(err => {
+    alert("Error adding item ❌")
+})
+
+}
+
+</script>
+
+
+</body>
+</html>

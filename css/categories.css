@@ -1,0 +1,33 @@
+/* ================= CATEGORIES PAGE ONLY ================= */
+
+/* Page title */
+.container > h2 {
+  margin: 20px 0;
+  text-align: center;
+  color: var(--coffee-deep);
+  font-weight: bold;
+}
+
+/* Category product cards */
+.product-item p {
+  font-weight: bold;
+  color: var(--coffee-dark);
+}
+
+/* Empty state message */
+.container > p {
+  color: #8b7355;
+  font-size: 14px;
+}
+
+/* Improve category row spacing on mobile */
+@media (max-width: 600px) {
+  .category-row {
+    gap: 8px;
+  }
+
+  .category-row a {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+}

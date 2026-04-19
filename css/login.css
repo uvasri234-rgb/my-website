@@ -1,0 +1,75 @@
+/* ================= LOGIN PAGE ONLY ================= */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: #fffaf4;
+    width: 380px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(92, 64, 51, 0.25);
+}
+
+.login-card h1 {
+    font-size: 28px;
+    color: var(--coffee-deep);
+    margin-bottom: 6px;
+}
+
+.sub-text {
+    color: #8b7355;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    color: var(--coffee-dark);
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--brown-mid);
+    outline: none;
+    font-size: 14px;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(
+        135deg,
+        var(--coffee-dark),
+        var(--coffee-deep)
+    );
+    color: var(--cream);
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.signup a {
+    color: var(--coffee-deep);
+    font-weight: bold;
+    text-decoration: none;
+}

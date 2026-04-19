@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Women platform</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+<!-- ================= TOP NAV BAR ================= -->
+<header class="top-nav">
+
+  <div class="top-row">
+    <div class="brand">
+      <div class="hello">Hello {{ username }}</div>
+    </div>
+
+    <div class="logout">
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+  <!-- ================= SIDEBAR ================= -->
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+
+  <a href="/" onclick="closeMenu()">🏠 Home</a>
+  <a href="/notifications" onclick="closeMenu()">🔔 Notifications</a>
+  <a href="/settings" onclick="closeMenu()">⚙️ Settings</a>
+  <a href="/logout" onclick="closeMenu()">🚪 Logout</a>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+  <!-- SECOND NAV -->
+  <div class="middle-row">
+    <div class="menu-icon" onclick="openMenu()">☰</div>
+
+    <!-- 🔍 SEARCH FORM -->
+    <form method="get" action="/" style="flex:1;">
+      <input 
+        class="search-input" 
+        name="q" 
+        placeholder="Search..."
+        value="{{ request.args.get('q','') }}"
+      >
+    </form>
+
+    <div class="nav-icons">
+      <a href="/wishlist">❤️</a>
+      <a href="/cart">🛒</a>
+    </div>
+  </div>
+
+  <!-- THIRD NAV -->
+<div class="category-row">
+  <a href="{{ url_for('home') }}">All</a>
+  <a href="{{ url_for('food') }}">Food</a>
+  <a href="{{ url_for('products') }}">Products</a>
+  <a href="{{ url_for('services') }}">Services</a>
+  <a href="{{ url_for('groceries') }}">Groceries</a>
+  <a href="{{ url_for('group_shopping') }}">Group Shopping</a>
+  <a href="{{ url_for('women_providers') }}">Women-only Providers</a>
+</div>
+
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="container">
+
+  
+<!-- ================= CATEGORY GRID ================= -->
+<div class="products-grid">
+
+  <!-- ✅ NEW: SERVICES (FIRST CARD) -->
+  <a href="{{ url_for('services') }}" class="home-category">
+    <img src="{{ url_for('static', filename='images/services/service-main.jpg') }}">
+    <h3>Services</h3>
+  </a>
+
+  <!-- FOOD (SECOND NOW - NO CHANGE) -->
+  <a href="/food" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/food.jpg') }}">
+    <h3>Food</h3>
+  </a>
+
+  <!-- ALL OTHERS -->
+  <a href="/products?category=Gadgets" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/gadgets.jpg') }}">
+    <h3>Gadgets</h3>
+  </a>
+
+  <a href="/products?category=Home" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/home.jpg') }}">
+    <h3>Home Living</h3>
+  </a>
+
+  <a href="/products?category=Accessories" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/accessories.jpg') }}">
+    <h3>Accessories</h3>
+  </a>
+
+  <a href="/products?category=Beauty" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/beauty.jpg') }}">
+    <h3>Beauty</h3>
+  </a>
+
+  <a href="/products?category=Dresses" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/dresses.jpg') }}">
+    <h3>Dresses</h3>
+  </a>
+
+  <a href="/products?category=Shoes" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/shoes.jpg') }}">
+    <h3>Shoes</h3>
+  </a>
+
+  <a href="/products?category=Kids" class="home-category">
+    <img src="{{ url_for('static', filename='images/categories/kids.jpg') }}">
+    <h3>Kids</h3>
+  </a>
+  
+  <a href="/products?category=Books" class="home-category">
+  <img src="{{ url_for('static', filename='images/categories/books.jpg') }}">
+  <h3>Books</h3>
+</a>
+
+<a href="/products?category=Fitness" class="home-category">
+  <img src="{{ url_for('static', filename='images/categories/fitness.jpg') }}">
+  <h3>Fitness</h3>
+</a>
+
+<a href="/products?category=Stationery" class="home-category">
+  <img src="{{ url_for('static', filename='images/categories/stationery.jpg') }}">
+  <h3>Stationery</h3>
+</a>
+
+<a href="/products?category=Pets" class="home-category">
+  <img src="{{ url_for('static', filename='images/categories/pets.jpg') }}">
+  <h3>Pets</h3>
+</a>
+
+<a href="/products?category=Sports" class="home-category">
+  <img src="{{ url_for('static', filename='images/categories/sports.jpg') }}">
+  <h3>Sports</h3>
+</a>
+
+</div>
+   
+
+ <!-- ================= SEARCH RESULTS ================= -->
+{% if request.args.get('q') %}
+
+  <h3 style="margin:16px 0;color:var(--coffee-dark);">
+    Results for "{{ request.args.get('q') }}"
+  </h3>
+
+  {% if products and products|length > 0 %}
+    <div class="products-grid">
+
+      {% for product in products %}
+        <div class="product-card">
+          <img
+            src="{{ url_for('static', filename=product.image) }}"
+            onerror="this.src='https://via.placeholder.com/200'"
+          >
+          <h4>{{ product.name }}</h4>
+          <p>₹{{ product.price }}</p>
+        </div>
+      {% endfor %}
+
+    </div>
+  {% else %}
+    <p style="color:#8a735f;">No products found</p>
+  {% endif %}
+
+{% endif %}
+     
+<!-- ================= FOOTER ================= -->
+<nav class="bottom-nav">
+  <a href="/" class="active">🏠<span>Home</span></a>
+  <a href="/categories">📂<span>Categories</span></a>
+  <a href="/orders">📦<span>Orders</span></a>
+  <a href="/profile">👤<span>Profile</span></a>
+</nav>
+
+<script>
+function openMenu() {
+  document.getElementById("sidebar").style.left = "0";
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closeMenu() {
+  document.getElementById("sidebar").style.left = "-290px";
+  document.getElementById("overlay").style.display = "none";
+}
+function openMenu() {
+  const sidebar = document.getElementById("sidebar");
+
+  if (sidebar.style.left === "0px") {
+    closeMenu(); // toggle close
+  } else {
+    sidebar.style.left = "0";
+    document.getElementById("overlay").style.display = "block";
+  }
+}
+
+</script>
+</body>
+</html>

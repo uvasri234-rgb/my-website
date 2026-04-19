@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Groceries</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/groceries.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="page-header">
+  <h2>🛒 Groceries</h2>
+  <p>Fresh essentials delivered to your doorstep</p>
+</header>
+
+<!-- CATEGORY FILTER -->
+<div class="category-tabs">
+  <a href="/groceries" class="{{ 'active' if not selected_category else '' }}">All</a>
+  <a href="/groceries?category=Vegetables" class="{{ 'active' if selected_category == 'Vegetables' else '' }}">Vegetables</a>
+  <a href="/groceries?category=Fruits" class="{{ 'active' if selected_category == 'Fruits' else '' }}">Fruits</a>
+  <a href="/groceries?category=Dairy" class="{{ 'active' if selected_category == 'Dairy' else '' }}">Dairy</a>
+  <a href="/groceries?category=Grains" class="{{ 'active' if selected_category == 'Grains' else '' }}">Grains</a>
+  <a href="/groceries?category=Snacks" class="{{ 'active' if selected_category == 'Snacks' else '' }}">Snacks</a>
+  <a href="/groceries?category=Household" class="{{ 'active' if selected_category == 'Household' else '' }}">Household</a>
+</div>
+
+<!-- PRODUCTS -->
+<div class="groceries-container">
+
+  {% if grocery_items %}
+    <div class="grocery-grid">
+
+      {% for item in grocery_items %}
+      <div class="grocery-card">
+
+        <!-- ❤️ Wishlist -->
+        <span class="wishlist">❤️</span>
+
+        <!-- IMAGE -->
+        <img
+          src="{{ url_for('static', filename=item.image) if item.image else 'https://via.placeholder.com/200x150?text=Grocery' }}"
+          alt="{{ item.name }}"
+        >
+
+        <!-- INFO -->
+        <div class="grocery-info">
+          <h3>{{ item.name }}</h3>
+          <p class="price">₹{{ item.price }}</p>
+        </div>
+
+        <!-- BUTTON -->
+        <button class="add-btn">Add to Cart</button>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <img src="https://via.placeholder.com/120?text=No+Groceries">
+      <h3>No groceries added yet</h3>
+    </div>
+  {% endif %}
+
+</div>
+
+<script>
+function addToCart(itemId) {
+
+  fetch("/add_to_cart", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      item_id: itemId,
+      quantity: 1
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "success") {
+      alert("🛒 Added to Cart!");
+    }
+  });
+}
+</script>
+
+</body>
+</html>

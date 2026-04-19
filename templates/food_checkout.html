@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/food_checkout.css') }}">
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+  <h2>🧾 Order Summary</h2>
+
+  <!-- FOOD -->
+  <div class="food-box">
+    <img src="{{ url_for('static', filename=food.image) }}" alt="food">
+    <div>
+      <h3>{{ food.name }}</h3>
+      <p>₹{{ food.price }} x {{ quantity }}</p>
+      <strong>Total: ₹{{ food.price * quantity }}</strong>
+    </div>
+  </div>
+
+  <!-- LOCATION -->
+  <div class="section">
+    <h4>📍 Delivery Address</h4>
+    <input type="text" id="address" placeholder="Enter your address">
+  </div>
+
+  <!-- DELIVERY TIME -->
+  <div class="section">
+    <h4>⏱ Delivery Time</h4>
+    <p>30 - 40 mins</p>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="section">
+    <h4>💳 Payment Method</h4>
+
+    <label>
+      <input type="radio" name="payment" value="cod" checked>
+      Cash on Delivery
+    </label>
+
+    <label>
+      <input type="radio" name="payment" value="online">
+      Online Payment
+    </label>
+  </div>
+
+  <!-- ✅ POPUP -->
+  <div id="successPopup" class="popup">
+    🎉 Order Placed Successfully!
+  </div>
+
+  <!-- BUTTON -->
+  <button class="confirm-btn"
+          id="confirmBtn"
+          data-food="{{ food.id }}"
+          data-qty="{{ quantity }}">
+    Confirm Order
+  </button>
+
+</div>
+
+<script>
+
+// ✅ CLICK EVENT FIX (IMPORTANT)
+document.getElementById("confirmBtn").addEventListener("click", function() {
+
+  let foodId = this.dataset.food;
+  let qty = this.dataset.qty;
+
+  confirmOrder(foodId, qty);
+});
+
+
+function confirmOrder(foodId, qty) {
+
+  let address = document.getElementById("address").value;
+
+  if (!address) {
+    alert("⚠️ Please enter delivery address");
+    return;
+  }
+
+  let payment = document.querySelector('input[name="payment"]:checked').value;
+
+  fetch("/place_food_order", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      food_id: foodId,
+      quantity: qty,
+      address: address,
+      payment: payment
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+
+    if (data.status === "success") {
+
+      // 🔥 CUSTOM POPUP (instead of alert)
+      let popup = document.getElementById("successPopup");
+      popup.style.display = "block";
+
+      setTimeout(() => {
+        popup.style.display = "none";
+        window.location.href = "/food";
+      }, 2000);
+
+    } else {
+      alert("❌ Order failed. Try again");
+    }
+
+  })
+  .catch(err => {
+    console.error(err);
+    alert("❌ Server error");
+  });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{ product.name }} - Product Details</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/product_details.css') }}">
+</head>
+
+<body>
+
+<div class="details-page">
+
+  <!-- IMAGE SECTION -->
+  <div class="image-section">
+    <img
+      src="{{ url_for('static', filename=product.image) }}"
+      alt="{{ product.name }}"
+      onerror="this.src='https://via.placeholder.com/400x400?text=Product'"
+    >
+  </div>
+
+  <!-- INFO SECTION -->
+  <div class="info-section">
+    <h2 class="product-name">{{ product.name }}</h2>
+
+    <div class="price">
+      ₹{{ "%.0f"|format(product.price) }}
+    </div>
+
+    <p class="description">
+      {{ product.description if product.description else
+         "This product is crafted with quality materials and designed for everyday use." }}
+    </p>
+
+    <div class="actions">
+      <button class="cart-btn"
+              onclick="addToCart('{{ product.id }}')">
+        🛒 Add to Cart
+      </button>
+
+      <button class="back-btn"
+              onclick="window.history.back()">
+        ⬅ Back
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- REUSE EXISTING CART LOGIC -->
+<script>
+function addToCart(productId) {
+  fetch("/add_to_cart", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product_id: productId })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "success") {
+      alert("Added to cart 🛒");
+    }
+  });
+}
+</script>
+
+</body>
+</html>

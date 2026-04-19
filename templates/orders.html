@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/orders.css') }}">
+</head>
+<body>
+
+<header class="orders-header">
+  <h2>📦 My Orders</h2>
+  <p>Your recent purchases</p>
+</header>
+
+<div class="orders-container">
+
+  {% if orders and orders|length > 0 %}
+
+    {% for order in orders %}
+      <div class="order-card">
+
+        <div class="order-top">
+          <span class="order-id">Order #{{ order.order_id }}</span>
+          <span class="order-status">{{ order.status }}</span>
+        </div>
+
+        <div class="order-date">
+          Ordered on {{ order.created_at }}
+        </div>
+
+        <div class="order-items">
+          {% for item in order.items %}
+            <div class="order-item">
+              <span>{{ item.name }} × {{ item.quantity }}</span>
+              <span>₹{{ item.price * item.quantity }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="order-total">
+          Total: ₹{{ order.total }}
+        </div>
+
+      </div>
+    {% endfor %}
+
+  {% else %}
+    <p class="empty-msg">You haven’t placed any orders yet 🛍️</p>
+  {% endif %}
+
+</div>
+
+<nav class="bottom-nav">
+  <a href="/">🏠<span>Home</span></a>
+  <a href="/categories">📂<span>Categories</span></a>
+  <a href="/orders" class="active">📦<span>Orders</span></a>
+  <a href="/profile">👤<span>Profile</span></a>
+</nav>
+
+</body>
+</html>

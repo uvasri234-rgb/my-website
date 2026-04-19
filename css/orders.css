@@ -1,0 +1,93 @@
+/* ================= ORDERS PAGE ================= */
+
+.orders-header {
+  text-align: center;
+  padding: 20px 16px;
+  background: linear-gradient(
+    135deg,
+    var(--coffee-deep),
+    var(--coffee-dark)
+  );
+  color: var(--cream);
+}
+
+.orders-header h2 {
+  margin: 0;
+}
+
+.orders-header p {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Container */
+.orders-container {
+  padding: 16px;
+}
+
+/* Order card */
+.order-card {
+  background: var(--beige);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 18px rgba(90,60,40,0.2);
+}
+
+/* Top row */
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-id {
+  font-weight: bold;
+  color: var(--coffee-dark);
+}
+
+.order-status {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--light-brown);
+  color: var(--coffee-dark);
+}
+
+/* Date */
+.order-date {
+  margin: 6px 0 10px;
+  font-size: 13px;
+  color: #7a6a55;
+}
+
+/* Items */
+.order-items {
+  border-top: 1px dashed #d6c4aa;
+  padding-top: 10px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--coffee-dark);
+}
+
+/* Total */
+.order-total {
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: right;
+  color: var(--coffee-deep);
+}
+
+/* Empty */
+.empty-msg {
+  text-align: center;
+  margin-top: 40px;
+  color: #8a735f;
+  font-size: 15px;
+}

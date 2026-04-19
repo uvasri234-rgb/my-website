@@ -1,0 +1,226 @@
+/* ================= WOMEN PROVIDERS PAGE ================= */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fffdf6;
+}
+
+/* ===== NAV BAR ===== */
+.category-nav {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #f3e6d3;
+  overflow-x: auto;
+}
+
+.category-nav a {
+  padding: 8px 16px;
+  background: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #5a3d2b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category-nav a.active {
+  background: #6f4e37;
+  color: #fff;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page {
+  padding: 20px;
+}
+
+/* HEADER */
+.page-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.page-header h2 {
+  color: #5a3d2b;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: #7a6a5a;
+  font-size: 14px;
+}
+
+/* ===== CATEGORY CHIPS ===== */
+.chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+
+.chip {
+  padding: 8px 16px;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6f4e37;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  white-space: nowrap;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  margin-top: 50px;
+  color: #777;
+}
+
+.empty-state img {
+  width: 160px;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  margin-bottom: 6px;
+  color: #5a3d2b;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* ===== FUTURE PROVIDER GRID ===== */
+.provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.provider-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.provider-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.provider-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #5a3d2b;
+}
+
+.provider-card p {
+  font-size: 14px;
+  color: #7a6a5a;
+  margin: 4px 0;
+}
+
+.provider-card .meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.provider-card .price {
+  font-weight: 600;
+  color: #6f4e37;
+  margin: 8px 0;
+}
+
+.provider-card button {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 20px;
+  background: #6f4e37;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .provider-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+.provider-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f5f1eb;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 15px;
+    }
+
+    .provider-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .provider-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .provider-info h3 {
+      margin: 0;
+    }
+
+    .provider-right {
+      text-align: right;
+    }
+
+    .book-btn {
+      background: #5c3d2e;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .chips {
+      margin: 20px 0;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 8px 15px;
+      background: #eee;
+      border-radius: 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #d9cfc3;
+    }
+
+    .empty-state {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .provider-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}

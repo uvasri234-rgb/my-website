@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ category or "Categories" }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/categories.css') }}">
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="top-nav">
+  <div class="top-row">
+    <div class="brand">
+      Women Platform
+      <div class="hello">Hello {{ session.username }}</div>
+    </div>
+    <div class="logout">
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="middle-row">
+    <div class="menu-icon">☰</div>
+
+    <form method="get" action="/categories" style="flex:1;">
+      <input
+        class="search-input"
+        name="q"
+        placeholder="Search products..."
+        value="{{ request.args.get('q','') }}"
+      >
+    </form>
+
+    <div class="nav-icons">
+      <a href="/notifications">🔔</a>
+      <a href="/wishlist">❤️</a>
+      <a href="/cart">🛒</a>
+    </div>
+  </div>
+
+  <div class="category-row">
+    <a href="/categories">All</a>
+    <a href="/categories?name=Food">Food</a>
+    <a href="/categories?name=Gadgets">Gadgets</a>
+    <a href="/categories?name=Home">Home</a>
+    <a href="/categories?name=Accessories">Accessories</a>
+    <a href="/categories?name=Beauty">Beauty</a>
+    <a href="/categories?name=Dresses">Dresses</a>
+    <a href="/categories?name=Shoes">Shoes</a>
+    <a href="/categories?name=Toys">Toys</a>
+  </div>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="container">
+
+  <h2 style="text-align:center;">
+    {{ category or "All Categories" }}
+  </h2>
+
+  {% if items|length == 0 %}
+    <p style="text-align:center;">No products found</p>
+  {% endif %}
+
+  <div class="products-grid">
+    {% for p in items %}
+    <div class="product-item">
+
+      <!-- ❤️ Wishlist -->
+      <span class="wishlist-icon" onclick="addToWishlist('{{ p.id }}')">❤️</span>
+
+      <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}">
+
+      <h3>{{ p.name }}</h3>
+      <p>₹{{ p.price }}</p>
+
+      <button class="btn" onclick="addToCart('{{ p.id }}')">
+        Add to Cart
+      </button>
+
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom-nav">
+  <a href="/" >🏠<span>Home</span></a>
+  <a href="/categories" class="active">📂<span>Categories</span></a>
+  <a href="/orders">📦<span>Orders</span></a>
+  <a href="/profile">👤<span>Profile</span></a>
+</nav>
+
+<!-- ================= JS ================= -->
+<script>
+function addToCart(productId) {
+  fetch("/add_to_cart", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product_id: productId })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "login_required") {
+      alert("Please login first");
+    } else {
+      alert("Added to cart 🛒");
+    }
+  });
+}
+
+function addToWishlist(productId) {
+  fetch("/add_to_wishlist", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product_id: productId })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.status === "login_required") {
+      alert("Please login first");
+    } else if (data.status === "already_exists") {
+      alert("Already in wishlist ❤️");
+    } else {
+      alert("Added to wishlist ❤️");
+    }
+  });
+}
+</script>
+
+</body>
+</html>
